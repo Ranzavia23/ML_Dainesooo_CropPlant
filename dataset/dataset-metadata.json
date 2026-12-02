@@ -1,0 +1,22 @@
+{
+  "name": "crop-yield-production",
+  "title": "Crop Yield Production Dataset",
+  "description": "This dataset contains crop yield production data with various factors such as temperature, humidity, rainfall, and soil conditions.",
+  "column_descriptions": {
+    "N": "Amount of nitrogen in the soil (in ppm).",
+    "P": "Amount of phosphorus in the soil (in ppm).",
+    "K": "Amount of potassium in the soil (in ppm).",
+    "temperature": "Average temperature during the growing season (in °C).",
+    "humidity": "Average humidity during the growing season (in percentage).",
+    "ph": "Soil pH level.",
+    "rainfall": "Total rainfall during the growing season (in mm).",
+    "label": "Crop label or crop type (e.g., Wheat, Rice)."
+  },
+  "keywords": ["crop yield", "soil conditions", "temperature", "humidity", "agriculture", "crop prediction"],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}
