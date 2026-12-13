@@ -24,14 +24,29 @@
       "Std Dev": 0.06
     },
     {
+      "Fold": 4,
+      "Naïve Bayes": 99.41,
+      "Std Dev": 0.08
+    },
+    {
       "Fold": 5,
       "Naïve Bayes": 99.45,
       "Std Dev": 0.18
     },
     {
+      "Fold": 6,
+      "Naïve Bayes": 99.5,
+      "Std Dev": 0.29
+    },
+    {
       "Fold": 7,
       "Naïve Bayes": 99.5,
       "Std Dev": 0.29
+    },
+    {
+      "Fold": 8,
+      "Naïve Bayes": 99.5,
+      "Std Dev": 0.25
     },
     {
       "Fold": 9,

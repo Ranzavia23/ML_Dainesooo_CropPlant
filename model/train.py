@@ -18,6 +18,7 @@ from model.evaluate import (
     compute_classification_metrics,
     export_evaluation_summary,
     run_kfold_cross_validation,
+    save_confusion_matrix_figure,
 )
 from model.preprocessing import (
     check_data_quality,
@@ -129,6 +130,12 @@ def main() -> None:
         config.ARTIFACTS_DIR,
     )
     export_evaluation_summary(summary, config.EVALUATION_METRICS_PATH)
+    save_confusion_matrix_figure(
+        m_test["confusion_matrix"],
+        list(label_encoder.classes_),
+        config.CONFUSION_MATRIX_PATH,
+        model_name="Gaussian Naïve Bayes",
+    )
 
     print(f"Latih: akurasi {m_train['Akurasi']:.2f}%")
     print(f"Uji  : akurasi {m_test['Akurasi']:.2f}% | F1 {m_test['F1-Score']:.2f}%")

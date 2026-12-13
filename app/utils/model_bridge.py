@@ -18,6 +18,7 @@ NAIVE_BAYES_FILENAME = "naive_bayes_model.pkl"
 SCALER_FILENAME = "minmax_scaler.pkl"
 ENCODER_FILENAME = "label_encoder.pkl"
 METRICS_FILENAME = "evaluation_metrics.json"
+CONFUSION_MATRIX_FILENAME = "confusion_matrix.png"
 
 
 @dataclass
@@ -159,3 +160,11 @@ def load_evaluation_metrics() -> tuple[dict[str, Any] | None, bool]:
         return None, True
     with open(metrics_path, "r", encoding="utf-8") as file:
         return json.load(file), False
+
+
+def get_confusion_matrix_image_path() -> str | None:
+    """Mengembalikan path gambar Confusion Matrix terbaru jika tersedia."""
+    image_path = ARTIFACTS_DIR / CONFUSION_MATRIX_FILENAME
+    if image_path.exists():
+        return str(image_path)
+    return None

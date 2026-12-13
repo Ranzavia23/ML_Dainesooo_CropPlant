@@ -724,6 +724,33 @@ div[data-testid="stMain"] .stButton > button[kind="primary"]:hover {
     animation: vizSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
+/* Kartu Penjelasan Halaman Evaluasi */
+.eval-card {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-left: 4px solid var(--pc-primary-mid);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 0.85rem 0 1.45rem 0;
+    box-shadow: 0 2px 10px rgba(22, 33, 27, 0.035);
+    animation: vizSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.eval-card-label {
+    font-family: var(--pc-font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--pc-accent);
+    margin: 0 0 0.38rem 0;
+}
+.eval-card-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #2A3930;
+    margin: 0;
+}
+
 /* Animasi slide-in 1 detik otomatis untuk tiap plot, tabel & metrik di panel tab */
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stFullScreenFrame"],
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stPyplotGlobalUse"],
@@ -785,7 +812,7 @@ div[data-testid="stMain"] div[data-testid="stHorizontalBlock"] {
     .page-enter, .page-enter-d1, .page-enter-d2, .page-enter-d3,
     .hero-card, .stat-strip, .page-header, .model-pill, .env-strip,
     .crop-card, .result-shell, .confidence-badge, .prob-fill,
-    .viz-block, .viz-note, .status-dot,
+    .viz-block, .viz-note, .eval-card, .status-dot,
     div[data-testid="stMain"] div[data-testid="stExpander"],
     div[data-testid="stMain"] div[data-testid="stHorizontalBlock"],
     div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stFullScreenFrame"],
