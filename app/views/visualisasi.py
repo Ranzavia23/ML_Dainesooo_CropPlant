@@ -1,5 +1,7 @@
 """Halaman Visualisasi Data - Eksplorasi Dataset & Profil Gaussian Naïve Bayes."""
 
+import html
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -30,6 +32,17 @@ def _render_viz_header(kicker: str, title: str, caption: str) -> None:
         f'<p class="viz-kicker">{kicker}</p>'
         f'<h3 class="viz-title">{title}</h3>'
         f'<p class="viz-caption">{caption}</p>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def _render_viz_card(label: str, paragraph: str) -> None:
+    """Merender satu paragraf penjelasan analitik atau konsep dalam format card."""
+    st.markdown(
+        f'<div class="eval-card">'
+        f'<p class="eval-card-label">{html.escape(label)}</p>'
+        f'<p class="eval-card-text">{html.escape(paragraph)}</p>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -107,6 +120,17 @@ def render_visualisasi() -> None:
         )
         st.dataframe(df[FEATURE_ORDER].describe().round(2), width="stretch")
 
+        _render_viz_card(
+            "Analisis Statistik Deskriptif",
+            "Tabel statistik deskriptif di atas menunjukkan bahwa seluruh 2.200 sampel memiliki perbedaan skala "
+            "dan sebaran nilai yang sangat kontras antar tujuh parameter tanah maupun iklim. Fitur pH tanah berada "
+            "pada rentang sempit (3,50–9,94 dengan rata-rata 6,47 dan standar deviasi 0,77), sedangkan curah hujan "
+            "(20,21–298,56 mm; rata-rata 103,46) dan Kalium (5,00–205,00 mg/kg; median 32,00 namun maksimum 205,00) "
+            "memiliki rentang jauh lebih lebar serta sebaran yang condong ke kanan akibat beberapa komoditas buah "
+            "berkebutuhan mineral tinggi. Perbedaan besaran skala tersebut menjadi alasan utama diperlukannya "
+            "normalisasi Min-Max ke rentang [0, 1] sebelum proses pelatihan model.",
+        )
+
     with tab2:
         _render_viz_header(
             "Analisis Hubungan Fitur",
@@ -134,13 +158,15 @@ def render_visualisasi() -> None:
         st.pyplot(fig, width="stretch")
         plt.close(fig)
 
-        st.markdown(
-            '<div class="viz-note">'
-            '<strong>Insight:</strong> Fosfor (<code>P</code>) dan Kalium (<code>K</code>) memiliki '
-            'korelasi positif tertinggi, sementara sebagian besar pasangan fitur lain berkorelasi rendah '
-            'sehingga mendukung asumsi independensi kondisional pada Gaussian Naïve Bayes.'
-            '</div>',
-            unsafe_allow_html=True,
+        _render_viz_card(
+            "Analisis & Konsep Heatmap Korelasi",
+            "Heatmap korelasi Pearson di atas mengukur kekuatan dan arah hubungan linear antar fitur numerik pada "
+            "skala -1 hingga +1. Terlihat bahwa Fosfor (P) dan Kalium (K) memiliki korelasi positif paling kuat "
+            "(r = 0,74) karena komoditas tertentu seperti apel dan anggur sama-sama membutuhkan pasokan kedua unsur "
+            "hara tersebut dalam jumlah tinggi, sementara Nitrogen (N) dan Fosfor (P) berkorelasi negatif lemah "
+            "(r = -0,23). Sebagian besar pasangan fitur lainnya mencatat nilai korelasi mendekati nol (berkisar "
+            "antara -0,17 hingga +0,21), sehingga gejala multikolinearitas sangat rendah dan selaras dengan "
+            "asumsi independensi kondisional antar fitur pada algoritma Gaussian Naïve Bayes.",
         )
 
     with tab3:
@@ -191,13 +217,15 @@ def render_visualisasi() -> None:
             st.pyplot(fig, width="stretch")
             plt.close(fig)
 
-        st.markdown(
-            '<div class="viz-note">'
-            '<strong>Catatan Preprocessing:</strong> Pipeline tidak menghapus outlier secara global karena '
-            'beberapa komoditas memang memiliki karakteristik unsur hara tinggi secara alami (seperti Kalium '
-            'pada apel dan anggur), sehingga penghapusan global justru akan menghilangkan kelas tanaman tersebut.'
-            '</div>',
-            unsafe_allow_html=True,
+        _render_viz_card(
+            "Analisis Distribusi Fitur Mentah & Normalisasi Min-Max",
+            "Perbandingan boxplot sebelum dan sesudah normalisasi memperlihatkan bagaimana MinMaxScaler menyetarakan "
+            "seluruh fitur yang semula berskala sangat timpang—seperti pH (3,50–9,94), suhu (8,83–43,68 °C), hingga "
+            "curah hujan (20,21–298,56 mm)—ke dalam rentang seragam [0, 1] tanpa mengubah bentuk sebaran maupun "
+            "jarak relatif antar data. Titik pencilan (outlier) di atas batas kuartil pada fitur mentah maupun "
+            "ternormalisasi (terutama pada Kalium dan Fosfor) sengaja tidak dihapus secara global karena nilai "
+            "tinggi tersebut merupakan karakteristik alami komoditas spesifik seperti apel dan anggur, sehingga "
+            "penghapusan global justru berisiko menghilangkan informasi kelas tanaman tersebut.",
         )
 
     with tab4:
@@ -268,5 +296,18 @@ def render_visualisasi() -> None:
                 plt.tight_layout()
                 st.pyplot(fig, width="stretch")
                 plt.close(fig)
+
+                crop_names_text = ", ".join(get_crop_info(c).nama_id for c in chosen_crops)
+                _render_viz_card(
+                    "Konsep & Analisis Kurva Likelihood Gaussian Naïve Bayes",
+                    f"Kurva Probability Density Function (PDF) di atas merepresentasikan distribusi probabilitas "
+                    f"bersyarat P(x | kelas) untuk parameter {chosen_feature} yang dipelajari model Gaussian Naïve Bayes "
+                    f"dari rata-rata (μ) dan variansi (σ²) setiap komoditas pada skala ternormalisasi [0, 1] "
+                    f"(saat ini menampilkan: {crop_names_text}). Puncak kurva yang tinggi dan sempit menandakan "
+                    f"kebutuhan parameter yang sangat konsisten untuk tanaman tersebut, sedangkan kurva yang melebar "
+                    f"menggambarkan toleransi rentang nilai yang lebih luas. Ketika dua komoditas memiliki kurva yang "
+                    f"beririsan pada satu parameter, model menggabungkan perkalian nilai likelihood dari keenam "
+                    f"parameter lainnya melalui Teorema Bayes untuk tetap menghasilkan prediksi kelas yang akurat.",
+                )
             else:
                 st.info("Pilih minimal satu komoditas untuk menampilkan kurva Gaussian.")
