@@ -13,7 +13,7 @@ from app.utils.model_bridge import (
     get_scaled_features_df,
 )
 
-PALETTE_LINES = ["#2E7D32", "#0284C7", "#D97706", "#7C3AED", "#DC2626", "#0D9488"]
+PALETTE_LINES = ["#1B4332", "#C86428", "#2B6CB0", "#7C3AED", "#B83280", "#0D9488"]
 
 
 @st.cache_data
@@ -53,7 +53,7 @@ def render_visualisasi() -> None:
     st.markdown(
         '<div class="page-header">'
         '<span class="page-kicker">Eksplorasi &amp; Distribusi</span>'
-        '<h1 class="page-title">Visualisasi Data</h1>'
+        '<h1 class="page-title">Visualisasi <em>Data</em></h1>'
         '<p class="page-lead">'
         'Telusuri karakteristik tujuh parameter tanah dan iklim, perbandingan skala '
         'sebelum dan sesudah normalisasi, serta kurva probabilitas yang dipelajari '
@@ -166,9 +166,9 @@ def render_visualisasi() -> None:
             if len(selected_features) == 1:
                 axes = [axes]
             for ax, col in zip(axes, selected_features):
-                sns.boxplot(y=df[col], ax=ax, color="#43A047", width=0.45, fliersize=3.5)
+                sns.boxplot(y=df[col], ax=ax, color="#2D6A4F", width=0.45, fliersize=3.5)
                 ax.set_title(f"Fitur Mentah: {col}", pad=8)
-                ax.grid(axis="y", linestyle="--", color="#E2E8F0", alpha=0.8)
+                ax.grid(axis="y", linestyle="--", color="#E6E1D6", alpha=0.8)
                 _style_figure(fig, ax)
             plt.tight_layout()
             st.pyplot(fig, width="stretch")
@@ -182,10 +182,10 @@ def render_visualisasi() -> None:
                 "Seluruh parameter kini berada pada skala seragam tanpa mengubah pola sebaran relatifnya.",
             )
             fig, ax = plt.subplots(figsize=(9.2, 4.1))
-            sns.boxplot(data=scaled_df[FEATURE_ORDER], color="#2E7D32", width=0.52, fliersize=3, ax=ax)
+            sns.boxplot(data=scaled_df[FEATURE_ORDER], color="#1B4332", width=0.52, fliersize=3, ax=ax)
             ax.set_ylabel("Nilai Ternormalisasi")
             ax.set_title("Sebaran 7 Fitur pada Rentang [0, 1]", pad=10)
-            ax.grid(axis="y", linestyle="--", color="#E2E8F0", alpha=0.8)
+            ax.grid(axis="y", linestyle="--", color="#E6E1D6", alpha=0.8)
             _style_figure(fig, ax)
             plt.tight_layout()
             st.pyplot(fig, width="stretch")
@@ -208,12 +208,12 @@ def render_visualisasi() -> None:
         )
         counts = df["label"].value_counts().sort_index()
         fig, ax = plt.subplots(figsize=(10, 4.1))
-        sns.barplot(x=counts.index, y=counts.values, color="#2E7D32", ax=ax)
+        sns.barplot(x=counts.index, y=counts.values, color="#1B4332", ax=ax)
         ax.set_xlabel("Jenis Tanaman")
         ax.set_ylabel("Jumlah Sampel")
         ax.set_title("Distribusi 22 Komoditas (100 Sampel per Kelas)", pad=10)
         ax.set_ylim(0, 118)
-        ax.grid(axis="y", linestyle="--", color="#E2E8F0", alpha=0.8)
+        ax.grid(axis="y", linestyle="--", color="#E6E1D6", alpha=0.8)
         _style_figure(fig, ax)
         plt.xticks(rotation=42, ha="right")
         plt.tight_layout()

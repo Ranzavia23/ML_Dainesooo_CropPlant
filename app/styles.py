@@ -1,43 +1,52 @@
-"""Styling CSS, tipografi editorial, dan animasi antarmuka PlantClassifier."""
+"""Styling CSS, tipografi editorial botani (Fraunces + DM Sans + JetBrains Mono), dan animasi."""
 
 import streamlit as st
 
 
 def inject_custom_css() -> None:
-    """Menyuntikkan tipografi, tema hijau agrikultur, dan animasi transisi."""
+    """Menyuntikkan sistem tipografi editorial, palet botani hangat, dan animasi slide-in."""
     st.markdown(
         """<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --pc-bg: #FAFDF9;
+    --pc-bg: #F7F5F0;
     --pc-surface: #FFFFFF;
-    --pc-sidebar: #F1F8F1;
-    --pc-border: #DCEBDC;
-    --pc-border-subtle: #E6EFE6;
-    --pc-primary: #2E7D32;
-    --pc-primary-dark: #1B5E20;
-    --pc-primary-soft: #E8F5E9;
-    --pc-text: #18221A;
-    --pc-muted: #546558;
-    --pc-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --pc-surface-warm: #FAF8F3;
+    --pc-sidebar: #EFECE4;
+    --pc-border: #DFD9CC;
+    --pc-border-subtle: #EAE5DA;
+    --pc-primary: #1B4332;
+    --pc-primary-mid: #2D6A4F;
+    --pc-primary-soft: #E9F2EC;
+    --pc-accent: #C86428;
+    --pc-accent-soft: #FBF1EA;
+    --pc-text: #16211B;
+    --pc-muted: #5A675F;
+    --pc-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --pc-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --pc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Tipografi & latar utama */
-html, body, .stApp, [class*="css"] {
-    font-family: var(--pc-font);
-}
-.stApp {
+html, body, .stApp {
+    font-family: var(--pc-font-body);
     background-color: var(--pc-bg);
     color: var(--pc-text);
+    -webkit-font-smoothing: antialiased;
 }
 header[data-testid="stHeader"] {
     background-color: var(--pc-bg);
     border-bottom: 1px solid var(--pc-border-subtle);
 }
-h1, h2, h3, h4 {
-    font-family: var(--pc-font) !important;
-    letter-spacing: -0.025em;
+h1, h2 {
+    font-family: var(--pc-font-display) !important;
+    letter-spacing: -0.02em;
+    color: var(--pc-text);
+}
+h3, h4 {
+    font-family: var(--pc-font-body) !important;
+    letter-spacing: -0.015em;
     color: var(--pc-text);
 }
 
@@ -49,32 +58,36 @@ section[data-testid="stSidebar"] {
 .brand-box {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0.4rem 0.2rem 0.95rem 0.2rem;
+    gap: 11px;
+    padding: 0.45rem 0.2rem 1rem 0.2rem;
     border-bottom: 1px solid var(--pc-border);
-    margin-bottom: 0.95rem;
+    margin-bottom: 1rem;
 }
 .brand-title {
-    font-size: 1.2rem;
-    font-weight: 800;
+    font-family: var(--pc-font-display);
+    font-size: 1.32rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--pc-primary-dark);
+    color: var(--pc-primary);
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 .brand-subtitle {
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: #4E7A52;
-    margin: 0.1rem 0 0 0;
+    font-family: var(--pc-font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pc-muted);
+    margin: 0.18rem 0 0 0;
 }
 .sidebar-section-label {
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #6B7E6E;
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.12em;
+    color: #747E75;
+    margin-bottom: 0.55rem;
 }
 
 /* Tombol navigasi sidebar */
@@ -85,176 +98,311 @@ section[data-testid="stSidebar"] .stButton > button {
     border-radius: 10px;
     padding: 0.58rem 0.9rem;
     border: 1px solid transparent;
+    font-family: var(--pc-font-body);
     font-weight: 600;
     font-size: 0.92rem;
-    transition: all 0.18s ease;
+    transition: all 0.2s ease;
 }
 section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"],
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
     background-color: var(--pc-primary);
-    color: #FFFFFF;
-    border-color: var(--pc-primary-dark);
-    box-shadow: 0 2px 8px rgba(46, 125, 50, 0.22);
+    color: #FAF8F3;
+    border-color: var(--pc-primary);
+    box-shadow: 0 3px 10px rgba(27, 67, 50, 0.2);
 }
 section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] p,
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] p {
-    color: #FFFFFF;
+    color: #FAF8F3;
 }
 section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"],
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"] {
     background-color: transparent;
-    color: #2E3F31;
-    border-color: transparent;
+    color: #2B3A30;
 }
 section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"]:hover,
 section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
-    background-color: #E3F3E4;
-    color: var(--pc-primary-dark);
-    border-color: #C8E6C9;
+    background-color: #E4DFD4;
+    color: var(--pc-primary);
 }
 
-/* Header & Tipografi Halaman */
+/* Tombol konten utama agar terasa taktil */
+div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-secondary"],
+div[data-testid="stMain"] .stButton > button[kind="secondary"] {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    color: var(--pc-text);
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.18s ease;
+}
+div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-secondary"]:hover,
+div[data-testid="stMain"] .stButton > button[kind="secondary"]:hover {
+    border-color: var(--pc-primary-mid);
+    color: var(--pc-primary);
+    background-color: var(--pc-surface-warm);
+}
+div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-primary"],
+div[data-testid="stMain"] .stButton > button[kind="primary"] {
+    background-color: var(--pc-primary);
+    border-color: var(--pc-primary);
+    color: #FAF8F3;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.16);
+    transition: all 0.18s ease;
+}
+div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-primary"]:hover,
+div[data-testid="stMain"] .stButton > button[kind="primary"]:hover {
+    background-color: #133225;
+    transform: translateY(-1px);
+}
+
+/* Animasi Slide-In saat Halaman Dimuat */
+.page-enter {
+    animation: pageSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-enter-d1 {
+    animation: pageSlideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.page-enter-d2 {
+    animation: pageSlideIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.page-enter-d3 {
+    animation: pageSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* Header Editorial Halaman */
 .page-header {
-    margin-bottom: 1.35rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--pc-border);
+    animation: pageSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .page-kicker {
     display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--pc-primary);
-    margin-bottom: 0.35rem;
+    letter-spacing: 0.14em;
+    color: var(--pc-accent);
+    margin-bottom: 0.4rem;
 }
 .page-title {
-    font-size: 2.05rem;
-    font-weight: 800;
+    font-family: var(--pc-font-display);
+    font-size: 2.3rem;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: var(--pc-text);
-    margin: 0 0 0.4rem 0;
-    line-height: 1.15;
+    margin: 0 0 0.45rem 0;
+    line-height: 1.12;
+}
+.page-title em {
+    font-style: italic;
+    color: var(--pc-primary);
+    font-weight: 600;
 }
 .page-lead {
     font-size: 0.98rem;
-    line-height: 1.62;
+    line-height: 1.65;
     color: var(--pc-muted);
-    max-width: 68ch;
+    max-width: 66ch;
     margin: 0;
 }
 
-/* Section header rapi */
+/* Section Headers Editorial */
 .section-head {
-    margin: 1.75rem 0 0.9rem 0;
+    margin: 2rem 0 0.85rem 0;
 }
 .section-head-flex {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 0.75rem;
     flex-wrap: wrap;
-    margin: 1.85rem 0 0.85rem 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--pc-border-subtle);
+    margin: 2.1rem 0 1rem 0;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--pc-border);
+}
+.section-eyebrow {
+    font-family: var(--pc-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pc-accent);
+    margin: 0 0 0.25rem 0;
 }
 .section-title {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-family: var(--pc-font-display);
+    font-size: 1.48rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--pc-text);
     margin: 0;
+    line-height: 1.2;
 }
 .section-sub {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--pc-muted);
-    margin: 0.2rem 0 0 0;
+    margin: 0.28rem 0 0 0;
 }
 .count-chip {
-    font-size: 0.76rem;
+    font-family: var(--pc-font-mono);
+    font-size: 0.73rem;
     font-weight: 600;
-    color: var(--pc-primary-dark);
+    color: var(--pc-primary);
     background-color: var(--pc-primary-soft);
-    border: 1px solid #C8E6C9;
-    padding: 0.22rem 0.68rem;
+    border: 1px solid #C8DDD0;
+    padding: 0.26rem 0.72rem;
     border-radius: 999px;
 }
 
-/* Hero Banner Beranda */
+/* Hero Banner Editorial (Beranda) */
 .hero-card {
-    background: linear-gradient(135deg, #F2F9F0 0%, #E7F4E6 55%, #DCEDD9 100%);
-    border: 1px solid #C8E2C6;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F4F1E8 62%, #EAEFE8 100%);
+    border: 1px solid var(--pc-border);
     border-radius: 20px;
-    padding: 2rem 2.2rem;
-    margin-bottom: 1.35rem;
-    box-shadow: 0 6px 20px rgba(27, 94, 32, 0.06);
+    padding: 2.15rem 2.35rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 30px rgba(22, 33, 27, 0.05);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.75rem;
+    gap: 2rem;
     flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+    animation: pageSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pc-primary) 0%, var(--pc-primary-mid) 65%, var(--pc-accent) 100%);
 }
 .hero-text {
-    flex: 1.65 1 320px;
+    flex: 1.7 1 320px;
 }
 .hero-visual {
-    flex: 1 1 220px;
-    max-width: 270px;
+    flex: 1 1 230px;
+    max-width: 285px;
     margin: 0 auto;
 }
-.hero-badge {
-    display: inline-block;
-    background-color: var(--pc-primary);
-    color: #FFFFFF;
-    font-size: 0.73rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--pc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    margin-bottom: 0.85rem;
-}
-.hero-title {
-    font-size: 2.15rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #15431A;
-    margin: 0 0 0.6rem 0;
-    line-height: 1.15;
-}
-.hero-desc {
-    font-size: 0.98rem;
-    color: #2E5732;
-    margin: 0;
-    line-height: 1.65;
-    max-width: 54ch;
-}
-
-/* Kartu Metrik Beranda */
-.metric-card {
-    background-color: var(--pc-surface);
-    border: 1px solid var(--pc-border);
-    border-radius: 14px;
-    padding: 0.95rem 1.15rem;
-    box-shadow: 0 2px 8px rgba(27, 94, 32, 0.04);
+    color: var(--pc-accent);
     margin-bottom: 0.75rem;
 }
-.metric-label {
-    font-size: 0.76rem;
+.hero-title {
+    font-family: var(--pc-font-display);
+    font-size: 2.55rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--pc-text);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.08;
+}
+.hero-title em {
+    font-style: italic;
+    color: var(--pc-primary);
+}
+.hero-desc {
+    font-size: 1rem;
+    color: #3F4E44;
+    margin: 0;
+    line-height: 1.68;
+    max-width: 52ch;
+}
+
+/* Strip Metrik Editorial (4 Kolom) */
+.stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: 16px;
+    margin: 0.9rem 0 1.4rem 0;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(22, 33, 27, 0.03);
+    animation: pageSlideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.stat-cell {
+    padding: 1.05rem 1.25rem;
+    border-right: 1px solid var(--pc-border-subtle);
+}
+.stat-cell:last-child {
+    border-right: none;
+}
+.stat-label {
+    font-family: var(--pc-font-mono);
+    font-size: 0.68rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     color: var(--pc-muted);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.38rem;
 }
-.metric-value {
-    font-size: 1.32rem;
-    font-weight: 800;
+.stat-val {
+    font-family: var(--pc-font-display);
+    font-size: 1.48rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    color: var(--pc-primary-dark);
+    color: var(--pc-primary);
     margin: 0;
     display: flex;
     align-items: center;
     gap: 0.45rem;
+}
+@media (max-width: 760px) {
+    .stat-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stat-cell:nth-child(2) {
+        border-right: none;
+    }
+    .stat-cell:nth-child(1), .stat-cell:nth-child(2) {
+        border-bottom: 1px solid var(--pc-border-subtle);
+    }
+}
+
+/* Tetap kompatibel dengan halaman Evaluasi (.metric-card) */
+.metric-card {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 2px 8px rgba(22, 33, 27, 0.04);
+    margin-bottom: 0.75rem;
+}
+.metric-label {
+    font-family: var(--pc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pc-muted);
+    margin-bottom: 0.25rem;
+}
+.metric-value {
+    font-family: var(--pc-font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--pc-primary);
+    margin: 0;
 }
 
 /* Status dot & pill model aktif */
@@ -262,146 +410,217 @@ section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background-color: #2E7D32;
+    background-color: #2D6A4F;
     display: inline-block;
-    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.18);
     animation: pulseDot 2.2s infinite ease-in-out;
 }
 .status-dot-warn {
-    background-color: #D97706;
-    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+    background-color: var(--pc-accent);
+    box-shadow: 0 0 0 3px rgba(200, 100, 40, 0.2);
 }
 .model-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
     background-color: var(--pc-surface);
-    border: 1px solid #C8E6C9;
-    color: var(--pc-primary-dark);
-    font-size: 0.84rem;
+    border: 1px solid var(--pc-border);
+    color: var(--pc-primary);
+    font-family: var(--pc-font-mono);
+    font-size: 0.76rem;
     font-weight: 600;
-    padding: 0.38rem 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.42rem 0.95rem;
     border-radius: 999px;
-    margin: 0.15rem 0 1.1rem 0;
-    box-shadow: 0 1px 4px rgba(27, 94, 32, 0.05);
+    margin: 0 0 1.2rem 0;
+    box-shadow: 0 1px 4px rgba(22, 33, 27, 0.04);
+    animation: pageSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 .model-pill-warn {
-    background-color: #FFFBEB;
-    border-color: #FCD34D;
-    color: #92400E;
+    background-color: var(--pc-accent-soft);
+    border-color: #E7C3A8;
+    color: #9A4818;
 }
 
-/* Panel Form & Indikator Kondisi Lingkungan (Klasifikasi) */
+/* Form Klasifikasi & Live Env Chips */
 .form-section-title {
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.11em;
     color: var(--pc-primary);
-    margin: 0 0 0.75rem 0;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--pc-border-subtle);
+    margin: 0 0 0.8rem 0;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--pc-border);
 }
 .env-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0.35rem 0 1rem 0;
+    gap: 0.55rem;
+    margin: 0.5rem 0 1.15rem 0;
+    animation: pageSlideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 .env-chip {
     background-color: var(--pc-surface);
     border: 1px solid var(--pc-border);
     border-radius: 10px;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.81rem;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.8rem;
     color: var(--pc-muted);
     font-variant-numeric: tabular-nums;
 }
 .env-chip strong {
     color: var(--pc-text);
-    font-weight: 700;
+    font-weight: 600;
+    font-family: var(--pc-font-mono);
+    font-size: 0.77rem;
 }
 
 /* Kotak Tips */
 .tip-box {
     background-color: var(--pc-surface);
     border: 1px solid var(--pc-border);
-    border-left: 4px solid var(--pc-primary);
+    border-left: 4px solid var(--pc-accent);
     border-radius: 12px;
-    padding: 1rem 1.25rem;
-    color: #243827;
-    font-size: 0.94rem;
-    line-height: 1.55;
-    box-shadow: 0 2px 6px rgba(27, 94, 32, 0.03);
+    padding: 1.05rem 1.3rem;
+    color: #2A382F;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    font-style: italic;
+    box-shadow: 0 2px 8px rgba(22, 33, 27, 0.03);
 }
 
-/* Kartu Hasil Prediksi + Animasi Masuk */
+/* Grid Tanaman Unified (Beranda - Expand / Collapse menyatu) */
+.crop-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0.4rem 0 1.1rem 0;
+}
+@media (max-width: 960px) {
+    .crop-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .crop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.crop-card {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: 14px;
+    padding: 1rem 0.75rem 0.9rem 0.75rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(22, 33, 27, 0.03);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.crop-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--pc-primary-mid);
+    box-shadow: 0 8px 18px rgba(27, 67, 50, 0.08);
+}
+.crop-icon-wrap {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 0.55rem auto;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+.crop-name {
+    font-family: var(--pc-font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--pc-text);
+    margin: 0;
+    line-height: 1.25;
+}
+.crop-en {
+    font-family: var(--pc-font-mono);
+    font-size: 0.7rem;
+    color: var(--pc-muted);
+    margin: 0.2rem 0 0 0;
+}
+
+/* Kartu Hasil Prediksi + Animasi Masuk (Klasifikasi) */
 .result-shell {
     background-color: var(--pc-surface);
-    border: 1px solid #B9DFBA;
+    border: 1px solid #C4D9CC;
+    border-top: 4px solid var(--pc-primary);
     border-radius: 16px;
-    padding: 1.35rem 1.5rem;
-    margin: 1.2rem 0 1.4rem 0;
-    box-shadow: 0 10px 26px rgba(27, 94, 32, 0.08);
-    animation: predReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    padding: 1.5rem 1.7rem;
+    margin: 1.25rem 0 1.2rem 0;
+    box-shadow: 0 12px 28px rgba(22, 33, 27, 0.07);
+    animation: predReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .result-top {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    padding-bottom: 1rem;
+    padding-bottom: 1.05rem;
     border-bottom: 1px solid var(--pc-border-subtle);
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
 }
 .result-kicker {
-    font-size: 0.73rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--pc-primary);
-    margin: 0 0 0.25rem 0;
+    letter-spacing: 0.12em;
+    color: var(--pc-accent);
+    margin: 0 0 0.3rem 0;
 }
 .result-crop-heading {
-    font-size: 1.65rem;
-    font-weight: 800;
+    font-family: var(--pc-font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--pc-text);
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 .result-crop-key {
-    font-size: 0.9rem;
+    font-family: var(--pc-font-mono);
+    font-size: 0.82rem;
     font-weight: 500;
     color: var(--pc-muted);
-    margin-left: 0.35rem;
+    margin-left: 0.45rem;
 }
 .confidence-badge {
     background-color: var(--pc-primary-soft);
-    border: 1px solid #B7DFBA;
+    border: 1px solid #C2DACB;
     border-radius: 12px;
-    padding: 0.55rem 0.95rem;
+    padding: 0.55rem 1rem;
     text-align: right;
-    animation: popScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    animation: popScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 .confidence-label {
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.1em;
     color: var(--pc-muted);
 }
 .confidence-num {
-    font-size: 1.3rem;
-    font-weight: 800;
+    font-family: var(--pc-font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--pc-primary-dark);
+    color: var(--pc-primary);
 }
 .result-body {
     display: flex;
     align-items: flex-start;
-    gap: 1.25rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
 }
 .result-summary {
@@ -411,133 +630,101 @@ section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
     flex: 1.35 1 280px;
 }
 .prob-heading {
-    font-size: 0.76rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--pc-muted);
-    margin: 0 0 0.6rem 0;
+    margin: 0 0 0.65rem 0;
 }
 .prob-item {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.65rem;
 }
 .prob-meta {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 0.86rem;
-    margin-bottom: 0.25rem;
+    font-size: 0.87rem;
+    margin-bottom: 0.28rem;
 }
 .prob-name {
     font-weight: 600;
     color: var(--pc-text);
 }
 .prob-code {
+    font-family: var(--pc-font-mono);
     color: var(--pc-muted);
-    font-size: 0.78rem;
-    margin-left: 0.25rem;
+    font-size: 0.74rem;
+    margin-left: 0.3rem;
 }
 .prob-pct {
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--pc-primary-dark);
+    color: var(--pc-primary);
 }
 .prob-track {
     width: 100%;
-    height: 8px;
-    background-color: #EAF3EA;
+    height: 7px;
+    background-color: #EBE7DC;
     border-radius: 999px;
     overflow: hidden;
 }
 .prob-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #43A047, #2E7D32);
+    background: linear-gradient(90deg, var(--pc-primary-mid), var(--pc-primary));
     transform-origin: left center;
-    animation: growBar 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    animation: growBar 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 .prob-fill-muted {
-    background: linear-gradient(90deg, #9CCC9E, #81B684);
+    background: linear-gradient(90deg, #B5C8BC, #89A896);
 }
 
-/* Kartu Tanaman */
-.crop-card {
-    background-color: var(--pc-surface);
-    border: 1px solid #E2ECE2;
-    border-radius: 14px;
-    padding: 0.95rem 0.65rem;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    margin-bottom: 0.75rem;
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-}
-.crop-card:hover {
-    transform: translateY(-2px);
-    border-color: #81C784;
-    box-shadow: 0 6px 14px rgba(46, 125, 50, 0.08);
-}
-.crop-icon-wrap {
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 0.5rem auto;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.65rem;
-}
-.crop-name {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--pc-text);
-    margin: 0;
-}
-.crop-en {
-    font-size: 0.74rem;
-    color: var(--pc-muted);
-    margin: 0.14rem 0 0 0;
-}
-
-/* Visualisasi: Tipografi & Animasi Slide-In (~1 detik) */
+/* Visualisasi: Tipografi Editorial & Animasi Slide-In (1 detik) */
 .viz-block {
     animation: vizSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .viz-kicker {
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-family: var(--pc-font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--pc-primary);
-    margin: 0.25rem 0 0.2rem 0;
+    letter-spacing: 0.12em;
+    color: var(--pc-accent);
+    margin: 0.3rem 0 0.22rem 0;
 }
 .viz-title {
-    font-size: 1.22rem;
-    font-weight: 700;
+    font-family: var(--pc-font-display);
+    font-size: 1.38rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--pc-text);
     margin: 0 0 0.3rem 0;
 }
 .viz-caption {
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: 0.91rem;
+    line-height: 1.6;
     color: var(--pc-muted);
-    margin: 0 0 0.85rem 0;
+    margin: 0 0 0.9rem 0;
     max-width: 72ch;
 }
 .viz-note {
     background-color: var(--pc-surface);
     border: 1px solid var(--pc-border);
-    border-left: 4px solid var(--pc-primary);
+    border-left: 4px solid var(--pc-primary-mid);
     border-radius: 10px;
-    padding: 0.85rem 1.05rem;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: #2B402E;
-    margin: 0.75rem 0 0.4rem 0;
-    animation: vizSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    padding: 0.9rem 1.15rem;
+    font-size: 0.89rem;
+    line-height: 1.6;
+    color: #2A3930;
+    margin: 0.8rem 0 0.45rem 0;
+    animation: vizSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-/* Animasi slide-in 1 detik otomatis untuk tiap plot & tabel di dalam panel tab */
+/* Animasi slide-in 1 detik otomatis untuk tiap plot, tabel & metrik di panel tab */
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stFullScreenFrame"],
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stPyplotGlobalUse"],
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stImage"],
@@ -546,23 +733,39 @@ div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stMetri
     animation: vizSlideIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Animasi halus untuk elemen widget utama saat halaman dimuat */
+div[data-testid="stMain"] div[data-testid="stExpander"],
+div[data-testid="stMain"] div[data-testid="stHorizontalBlock"] {
+    animation: pageSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Footer */
 .app-footer {
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--pc-border-subtle);
+    margin-top: 2.8rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--pc-border);
     text-align: center;
-    font-size: 0.8rem;
+    font-family: var(--pc-font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
     color: var(--pc-muted);
 }
 
 /* Keyframes */
 @keyframes pulseDot {
     0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.18); opacity: 0.78; }
+    50% { transform: scale(1.18); opacity: 0.75; }
+}
+@keyframes pageSlideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 @keyframes predReveal {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
 }
 @keyframes popScale {
@@ -579,8 +782,13 @@ div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stMetri
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .result-shell, .confidence-badge, .prob-fill, .viz-block, .viz-note,
-    .status-dot,
+    .page-enter, .page-enter-d1, .page-enter-d2, .page-enter-d3,
+    .hero-card, .stat-strip, .page-header, .model-pill, .env-strip,
+    .crop-card, .result-shell, .confidence-badge, .prob-fill,
+    .viz-block, .viz-note, .status-dot,
+    div[data-testid="stMain"] div[data-testid="stExpander"],
+    div[data-testid="stMain"] div[data-testid="stHorizontalBlock"],
+    div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stFullScreenFrame"],
     div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stPyplotGlobalUse"],
     div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stImage"],
     div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stDataFrame"],

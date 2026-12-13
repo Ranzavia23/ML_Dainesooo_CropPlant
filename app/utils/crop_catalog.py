@@ -99,24 +99,25 @@ def get_crop_info(label_key: str) -> CropInfo:
 
 
 def get_hero_svg() -> str:
-    """Mengembalikan ilustrasi vektor SVG lokal (single-line agar aman di Markdown HTML)."""
+    """Mengembalikan ilustrasi vektor botani lokal (single-line agar aman di Markdown HTML)."""
     return (
-        '<svg viewBox="0 0 260 186" width="100%" height="162" xmlns="http://www.w3.org/2000/svg" '
-        'role="img" aria-label="Ilustrasi Pertanian Cerdas">'
-        '<rect x="6" y="6" width="248" height="174" rx="20" fill="#FFFFFF" fill-opacity="0.82" stroke="#C8E6C9" stroke-width="1.5"/>'
-        '<circle cx="204" cy="46" r="19" fill="#FDE047" opacity="0.88"/>'
-        '<path d="M22 146 Q90 118 156 140 T238 136 L238 166 L22 166 Z" fill="#81C784"/>'
-        '<path d="M22 155 Q116 135 238 151 L238 168 L22 168 Z" fill="#388E3C"/>'
-        '<g transform="translate(88, 52)">'
-        '<path d="M40 90 L40 30" stroke="#1B5E20" stroke-width="5" stroke-linecap="round"/>'
-        '<path d="M40 56 C20 51, 14 35, 28 24 C38 30, 42 42, 40 56 Z" fill="#66BB6A"/>'
-        '<path d="M40 45 C60 40, 68 23, 54 12 C42 18, 39 32, 40 45 Z" fill="#2E7D32"/>'
-        '<circle cx="40" cy="22" r="6.5" fill="#A5D6A7"/>'
+        '<svg viewBox="0 0 280 200" width="100%" height="178" xmlns="http://www.w3.org/2000/svg" '
+        'role="img" aria-label="Ilustrasi Botani Pertanian Presisi">'
+        '<rect x="6" y="6" width="268" height="188" rx="18" fill="#FAF8F3" stroke="#DDD6C7" stroke-width="1.4"/>'
+        '<circle cx="216" cy="52" r="24" fill="#E8C7A1" opacity="0.55"/>'
+        '<circle cx="216" cy="52" r="14" fill="#C86428" opacity="0.82"/>'
+        '<path d="M18 152 Q92 126 164 146 T262 140 L262 178 Q262 184 256 184 L24 184 Q18 184 18 178 Z" fill="#2D6A4F" opacity="0.22"/>'
+        '<path d="M18 162 Q122 140 262 158 L262 178 Q262 184 256 184 L24 184 Q18 184 18 178 Z" fill="#1B4332" opacity="0.88"/>'
+        '<g transform="translate(96, 46)">'
+        '<path d="M44 106 C44 74, 44 50, 44 26" stroke="#1B4332" stroke-width="3.6" stroke-linecap="round"/>'
+        '<path d="M44 72 C20 66, 12 46, 29 34 C41 42, 45 56, 44 72 Z" fill="#40916C"/>'
+        '<path d="M44 56 C68 50, 77 30, 59 18 C46 26, 43 42, 44 56 Z" fill="#1B4332"/>'
+        '<path d="M44 38 C32 30, 31 16, 44 9 C56 16, 56 30, 44 38 Z" fill="#52B788"/>'
         '</g>'
-        '<rect x="28" y="30" width="70" height="32" rx="8" fill="#F1F8E9" stroke="#A5D6A7"/>'
-        '<text x="63" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#1B5E20" font-family="sans-serif">N · P · K</text>'
-        '<text x="63" y="56" text-anchor="middle" font-size="8" fill="#33691E" font-family="sans-serif">pH · Iklim</text>'
-        '<rect x="156" y="90" width="72" height="28" rx="8" fill="#FFFFFF" stroke="#A5D6A7"/>'
-        '<text x="192" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#2E7D32" font-family="sans-serif">Naive Bayes</text>'
+        '<rect x="24" y="28" width="84" height="38" rx="10" fill="#FFFFFF" stroke="#DDD6C7" stroke-width="1.2"/>'
+        '<text x="66" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B4332" font-family="monospace">N · P · K</text>'
+        '<text x="66" y="57" text-anchor="middle" font-size="8.2" fill="#5A675F" font-family="sans-serif">pH · Suhu · Hujan</text>'
+        '<rect x="172" y="106" width="82" height="28" rx="9" fill="#FFFFFF" stroke="#DDD6C7" stroke-width="1.2"/>'
+        '<text x="213" y="123" text-anchor="middle" font-size="8.8" font-weight="700" fill="#C86428" font-family="monospace">GAUSSIAN NB</text>'
         '</svg>'
     )
