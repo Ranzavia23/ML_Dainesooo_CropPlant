@@ -751,6 +751,187 @@ div[data-testid="stMain"] .stButton > button[kind="primary"]:hover {
     margin: 0;
 }
 
+/* Kartu Halaman Tentang (Dosen, Tim, Info, & CRISP-DM) */
+.lecturer-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF8F3 100%);
+    border: 1px solid var(--pc-border);
+    border-left: 4px solid var(--pc-accent);
+    border-radius: 14px;
+    padding: 1.15rem 1.4rem;
+    margin: 0.35rem 0 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px rgba(22, 33, 27, 0.04);
+    animation: pageSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+.lecturer-role {
+    font-family: var(--pc-font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pc-accent);
+    margin: 0 0 0.25rem 0;
+}
+.lecturer-name {
+    font-family: var(--pc-font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--pc-text);
+    margin: 0;
+}
+.lecturer-course {
+    font-family: var(--pc-font-mono);
+    font-size: 0.75rem;
+    color: var(--pc-primary);
+    background-color: var(--pc-primary-soft);
+    border: 1px solid #C8DDD0;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+    margin: 0.4rem 0 1.4rem 0;
+}
+@media (max-width: 760px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.team-card {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-top: 3px solid var(--pc-primary);
+    border-radius: 14px;
+    padding: 1.15rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    box-shadow: 0 2px 8px rgba(22, 33, 27, 0.035);
+    animation: cardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.team-avatar {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background-color: var(--pc-primary-soft);
+    border: 1px solid #C8DDD0;
+    color: var(--pc-primary);
+    font-family: var(--pc-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.team-name {
+    font-family: var(--pc-font-display);
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--pc-text);
+    margin: 0 0 0.18rem 0;
+    line-height: 1.25;
+}
+.team-nim {
+    font-family: var(--pc-font-mono);
+    font-size: 0.75rem;
+    color: var(--pc-muted);
+    margin: 0;
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0.4rem 0 1.4rem 0;
+}
+@media (max-width: 820px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.about-card {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 2px 8px rgba(22, 33, 27, 0.035);
+    animation: pageSlideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.about-card-kicker {
+    font-family: var(--pc-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pc-accent);
+    margin: 0 0 0.3rem 0;
+}
+.about-card-title {
+    font-family: var(--pc-font-display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--pc-text);
+    margin: 0 0 0.65rem 0;
+}
+.about-card p, .about-card li {
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #2E3E34;
+}
+.about-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+}
+.about-card li {
+    margin-bottom: 0.38rem;
+}
+.crisp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 0.45rem 0 1rem 0;
+}
+@media (max-width: 820px) {
+    .crisp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.crisp-step {
+    background-color: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: 14px;
+    padding: 1.05rem 1.2rem;
+    box-shadow: 0 2px 6px rgba(22, 33, 27, 0.03);
+    animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.crisp-num {
+    font-family: var(--pc-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--pc-accent);
+    margin: 0 0 0.2rem 0;
+}
+.crisp-title {
+    font-family: var(--pc-font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--pc-primary);
+    margin: 0 0 0.35rem 0;
+}
+.crisp-desc {
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: #36473C;
+    margin: 0;
+}
+
 /* Animasi slide-in 1 detik otomatis untuk tiap plot, tabel & metrik di panel tab */
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stFullScreenFrame"],
 div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stPyplotGlobalUse"],
@@ -813,6 +994,7 @@ div[data-testid="stMain"] div[data-testid="stHorizontalBlock"] {
     .hero-card, .stat-strip, .page-header, .model-pill, .env-strip,
     .crop-card, .result-shell, .confidence-badge, .prob-fill,
     .viz-block, .viz-note, .eval-card, .status-dot,
+    .lecturer-card, .team-card, .about-card, .crisp-step,
     div[data-testid="stMain"] div[data-testid="stExpander"],
     div[data-testid="stMain"] div[data-testid="stHorizontalBlock"],
     div[data-testid="stTabs"] div[data-baseweb="tab-panel"] div[data-testid="stFullScreenFrame"],
