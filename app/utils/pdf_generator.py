@@ -24,7 +24,7 @@ def generate_prediction_history_pdf(records: list[dict[str, Any]]) -> bytes:
 
     styles = getSampleStyleSheet()
     elements = [
-        Paragraph("PlantClassifier - Riwayat Prediksi Jenis Tanaman", styles["Title"]),
+        Paragraph("PlantClassifier - Riwayat Prediksi Jenis Tanaman (Gaussian Naive Bayes)", styles["Title"]),
         Paragraph(
             f"Dicetak pada: {datetime.now().strftime('%d-%m-%Y %H:%M:%S')} | Kelompok Dainesooo",
             styles["Normal"],
@@ -41,7 +41,7 @@ def generate_prediction_history_pdf(records: list[dict[str, Any]]) -> bytes:
         "Suhu (C)",
         "Kelembapan (%)",
         "Curah Hujan",
-        "Model",
+        "Keyakinan",
         "Tanaman",
     ]
     table_data = [headers]
@@ -57,7 +57,7 @@ def generate_prediction_history_pdf(records: list[dict[str, Any]]) -> bytes:
                 str(row.get("Suhu", "-")),
                 str(row.get("Kelembapan", "-")),
                 str(row.get("Curah Hujan", "-")),
-                str(row.get("Model", "-")),
+                str(row.get("Keyakinan", "-")),
                 str(row.get("Tanaman", "-")),
             ]
         )

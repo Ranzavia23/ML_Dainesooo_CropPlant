@@ -75,6 +75,13 @@ PARAMETER_SPEC = {
     "rainfall": {"label": "Curah Hujan (mm/tahun)", "min": 20.0, "max": 320.0, "default": 200.0, "step": 1.0},
 }
 
+SAMPLE_PRESETS: dict[str, dict[str, float]] = {
+    "Lahan Sawah": {"N": 80.0, "P": 48.0, "K": 40.0, "ph": 6.4, "temperature": 23.5, "humidity": 82.5, "rainfall": 236.0},
+    "Dataran Tinggi": {"N": 21.0, "P": 134.0, "K": 200.0, "ph": 5.9, "temperature": 22.5, "humidity": 92.5, "rainfall": 113.0},
+    "Tropis Hangat": {"N": 20.0, "P": 27.0, "K": 30.0, "ph": 5.8, "temperature": 31.0, "humidity": 50.0, "rainfall": 95.0},
+    "Perkebunan": {"N": 101.0, "P": 29.0, "K": 30.0, "ph": 6.8, "temperature": 25.5, "humidity": 59.0, "rainfall": 158.0},
+}
+
 
 def get_crop_info(label_key: str) -> CropInfo:
     """Mengambil metadata tanaman berdasarkan key label dataset."""
@@ -92,23 +99,24 @@ def get_crop_info(label_key: str) -> CropInfo:
 
 
 def get_hero_svg() -> str:
-    """Mengembalikan ilustrasi vektor SVG lokal untuk hero banner halaman Beranda."""
-    return """
-    <svg viewBox="0 0 260 190" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Pertanian Cerdas">
-      <rect x="8" y="8" width="244" height="174" rx="22" fill="#FFFFFF" fill-opacity="0.72" stroke="#C8E6C9" stroke-width="2"/>
-      <circle cx="204" cy="48" r="20" fill="#FDE047" opacity="0.85"/>
-      <path d="M25 148 Q90 120 155 142 T235 138 L235 166 L25 166 Z" fill="#81C784"/>
-      <path d="M25 156 Q115 136 235 152 L235 168 L25 168 Z" fill="#4CAF50"/>
-      <g transform="translate(88, 56)">
-        <path d="M40 88 L40 30" stroke="#2E7D32" stroke-width="5" stroke-linecap="round"/>
-        <path d="M40 55 C20 50, 14 34, 28 24 C38 30, 42 42, 40 55 Z" fill="#66BB6A"/>
-        <path d="M40 44 C60 39, 68 22, 54 12 C42 18, 39 32, 40 44 Z" fill="#43A047"/>
-        <circle cx="40" cy="22" r="7" fill="#A5D6A7"/>
-      </g>
-      <rect x="34" y="34" width="66" height="32" rx="8" fill="#E8F5E9" stroke="#81C784"/>
-      <text x="67" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#1B5E20" font-family="sans-serif">N · P · K</text>
-      <text x="67" y="60" text-anchor="middle" font-size="8" fill="#33691E" font-family="sans-serif">pH · Iklim</text>
-      <rect x="158" y="92" width="64" height="28" rx="8" fill="#FFFFFF" stroke="#A5D6A7"/>
-      <text x="190" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#2E7D32" font-family="sans-serif">AI Ready</text>
-    </svg>
-    """
+    """Mengembalikan ilustrasi vektor SVG lokal (single-line agar aman di Markdown HTML)."""
+    return (
+        '<svg viewBox="0 0 260 186" width="100%" height="162" xmlns="http://www.w3.org/2000/svg" '
+        'role="img" aria-label="Ilustrasi Pertanian Cerdas">'
+        '<rect x="6" y="6" width="248" height="174" rx="20" fill="#FFFFFF" fill-opacity="0.82" stroke="#C8E6C9" stroke-width="1.5"/>'
+        '<circle cx="204" cy="46" r="19" fill="#FDE047" opacity="0.88"/>'
+        '<path d="M22 146 Q90 118 156 140 T238 136 L238 166 L22 166 Z" fill="#81C784"/>'
+        '<path d="M22 155 Q116 135 238 151 L238 168 L22 168 Z" fill="#388E3C"/>'
+        '<g transform="translate(88, 52)">'
+        '<path d="M40 90 L40 30" stroke="#1B5E20" stroke-width="5" stroke-linecap="round"/>'
+        '<path d="M40 56 C20 51, 14 35, 28 24 C38 30, 42 42, 40 56 Z" fill="#66BB6A"/>'
+        '<path d="M40 45 C60 40, 68 23, 54 12 C42 18, 39 32, 40 45 Z" fill="#2E7D32"/>'
+        '<circle cx="40" cy="22" r="6.5" fill="#A5D6A7"/>'
+        '</g>'
+        '<rect x="28" y="30" width="70" height="32" rx="8" fill="#F1F8E9" stroke="#A5D6A7"/>'
+        '<text x="63" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#1B5E20" font-family="sans-serif">N · P · K</text>'
+        '<text x="63" y="56" text-anchor="middle" font-size="8" fill="#33691E" font-family="sans-serif">pH · Iklim</text>'
+        '<rect x="156" y="90" width="72" height="28" rx="8" fill="#FFFFFF" stroke="#A5D6A7"/>'
+        '<text x="192" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#2E7D32" font-family="sans-serif">Naive Bayes</text>'
+        '</svg>'
+    )

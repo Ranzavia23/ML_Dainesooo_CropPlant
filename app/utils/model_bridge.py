@@ -1,23 +1,20 @@
-"""Adapter penghubung antara antarmuka Streamlit (app/) dan modul ML (model/).
-
-Jika file .pkl hasil training di model/artifacts/ belum tersedia, modul ini
-menyediakan mode UI Preview agar seluruh tampilan web tetap dapat diuji.
-"""
+"""Adapter penghubung antara antarmuka Streamlit (app/) dan model Gaussian Naïve Bayes (model/)."""
 
 import json
 import pickle
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
 import pandas as pd
+import streamlit as st
 
 from app.utils.crop_catalog import ARTIFACTS_DIR, DATASET_PATH
 
-MODEL_FILENAMES = {
-    "Naïve Bayes": "naive_bayes_model.pkl",
-    "Decision Tree": "decision_tree_model.pkl",
-}
+DEFAULT_MODEL_NAME = "Gaussian Naïve Bayes"
+FEATURE_ORDER = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
+
+NAIVE_BAYES_FILENAME = "naive_bayes_model.pkl"
 SCALER_FILENAME = "minmax_scaler.pkl"
 ENCODER_FILENAME = "label_encoder.pkl"
 METRICS_FILENAME = "evaluation_metrics.json"
@@ -25,66 +22,83 @@ METRICS_FILENAME = "evaluation_metrics.json"
 
 @dataclass
 class PredictionResult:
-    """Hasil prediksi tanaman beserta metadata mode eksekusi."""
+    """Hasil prediksi tanaman beserta probabilitas kelas teratas."""
 
     crop_key: str
     confidence: float | None
     is_preview: bool
     model_name: str
     note: str
+    top_probabilities: list[tuple[str, float]] = field(default_factory=list)
 
 
-def artifacts_ready(model_name: str) -> bool:
-    """Memeriksa apakah file .pkl model, scaler, dan encoder sudah tersedia."""
-    model_file = ARTIFACTS_DIR / MODEL_FILENAMES.get(model_name, "")
+def artifacts_ready() -> bool:
+    """Memeriksa apakah file .pkl model Gaussian Naïve Bayes, scaler, dan encoder tersedia."""
+    model_file = ARTIFACTS_DIR / NAIVE_BAYES_FILENAME
     scaler_file = ARTIFACTS_DIR / SCALER_FILENAME
     encoder_file = ARTIFACTS_DIR / ENCODER_FILENAME
     return model_file.exists() and scaler_file.exists() and encoder_file.exists()
 
 
-def _load_pickle(path: Any) -> Any:
-    with open(path, "rb") as file:
-        return pickle.load(file)
+@st.cache_resource
+def load_naive_bayes_bundle() -> tuple[Any, Any, Any] | None:
+    """Memuat (model, scaler, label_encoder) dari model/artifacts/ secara cached."""
+    if not artifacts_ready():
+        return None
+    with open(ARTIFACTS_DIR / NAIVE_BAYES_FILENAME, "rb") as f:
+        model = pickle.load(f)
+    with open(ARTIFACTS_DIR / SCALER_FILENAME, "rb") as f:
+        scaler = pickle.load(f)
+    with open(ARTIFACTS_DIR / ENCODER_FILENAME, "rb") as f:
+        encoder = pickle.load(f)
+    return model, scaler, encoder
 
 
-def _preview_predict_from_dataset(features: dict[str, float]) -> tuple[str, float]:
-    """Menentukan tanaman terdekat dari profil rata-rata dataset untuk mode UI Preview."""
+def _preview_predict_from_dataset(features: dict[str, float]) -> tuple[str, float, list[tuple[str, float]]]:
+    """Fallback ringan jika file .pkl belum dibuat."""
     if not DATASET_PATH.exists():
-        return "rice", 0.0
+        return "rice", 0.0, [("rice", 0.0)]
 
     df = pd.read_csv(DATASET_PATH)
-    feature_cols = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
-    means = df.groupby("label")[feature_cols].mean()
-    stds = df[feature_cols].std().replace(0, 1.0)
+    means = df.groupby("label")[FEATURE_ORDER].mean()
+    stds = df[FEATURE_ORDER].std().replace(0, 1.0)
 
-    input_vec = np.array([features[col] for col in feature_cols], dtype=float)
-    normalized_input = (input_vec - df[feature_cols].mean().values) / stds.values
-    normalized_means = (means.values - df[feature_cols].mean().values) / stds.values
+    input_vec = np.array([features[col] for col in FEATURE_ORDER], dtype=float)
+    normalized_input = (input_vec - df[FEATURE_ORDER].mean().values) / stds.values
+    normalized_means = (means.values - df[FEATURE_ORDER].mean().values) / stds.values
 
     distances = np.linalg.norm(normalized_means - normalized_input, axis=1)
-    best_idx = int(np.argmin(distances))
-    best_label = str(means.index[best_idx])
-    pseudo_conf = float(np.exp(-0.25 * distances[best_idx]))
-    return best_label, round(min(max(pseudo_conf, 0.50), 0.99), 4)
+    weights = np.exp(-0.5 * distances)
+    probs = weights / np.sum(weights)
+    order = np.argsort(probs)[::-1]
+
+    top_probs = [(str(means.index[i]), float(probs[i])) for i in order[:3]]
+    best_label, best_prob = top_probs[0]
+    return best_label, best_prob, top_probs
 
 
-def predict_crop(features: dict[str, float], model_name: str) -> PredictionResult:
-    """Melakukan prediksi menggunakan model .pkl atau fallback ke mode UI Preview."""
-    feature_order = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
-    x_input = np.array([[features[col] for col in feature_order]], dtype=float)
+def predict_crop(
+    features: dict[str, float],
+    model_name: str = DEFAULT_MODEL_NAME,
+    top_k: int = 3,
+) -> PredictionResult:
+    """Melakukan prediksi tanaman menggunakan model Gaussian Naïve Bayes (.pkl)."""
+    x_input = np.array([[features[col] for col in FEATURE_ORDER]], dtype=float)
+    bundle = load_naive_bayes_bundle()
 
-    if artifacts_ready(model_name):
-        model = _load_pickle(ARTIFACTS_DIR / MODEL_FILENAMES[model_name])
-        scaler = _load_pickle(ARTIFACTS_DIR / SCALER_FILENAME)
-        encoder = _load_pickle(ARTIFACTS_DIR / ENCODER_FILENAME)
-
+    if bundle is not None:
+        model, scaler, encoder = bundle
         x_scaled = scaler.transform(x_input)
         pred_encoded = model.predict(x_scaled)
         pred_label = str(encoder.inverse_transform(pred_encoded)[0])
 
         confidence = None
+        top_probs: list[tuple[str, float]] = []
         if hasattr(model, "predict_proba"):
             proba = model.predict_proba(x_scaled)[0]
+            top_indices = np.argsort(proba)[::-1][:top_k]
+            top_labels = encoder.inverse_transform(top_indices)
+            top_probs = [(str(lbl), float(proba[idx])) for lbl, idx in zip(top_labels, top_indices)]
             confidence = float(np.max(proba))
 
         return PredictionResult(
@@ -92,17 +106,50 @@ def predict_crop(features: dict[str, float], model_name: str) -> PredictionResul
             confidence=confidence,
             is_preview=False,
             model_name=model_name,
-            note="Prediksi dijalankan menggunakan model terlatih (.pkl).",
+            note="Prediksi dijalankan menggunakan model terlatih Gaussian Naïve Bayes (.pkl).",
+            top_probabilities=top_probs,
         )
 
-    preview_label, preview_conf = _preview_predict_from_dataset(features)
+    preview_label, preview_conf, top_probs = _preview_predict_from_dataset(features)
     return PredictionResult(
         crop_key=preview_label,
         confidence=preview_conf,
         is_preview=True,
         model_name=model_name,
-        note="Mode UI Preview: file model .pkl di model/artifacts/ belum dibuat.",
+        note="Mode UI Preview: file model .pkl di model/artifacts/ belum tersedia.",
+        top_probabilities=top_probs,
     )
+
+
+def get_scaled_features_df(df: pd.DataFrame) -> pd.DataFrame | None:
+    """Menerapkan minmax_scaler.pkl ke 7 fitur dataset untuk visualisasi normalisasi."""
+    bundle = load_naive_bayes_bundle()
+    if bundle is None:
+        return None
+    _, scaler, _ = bundle
+    scaled_arr = scaler.transform(df[FEATURE_ORDER].to_numpy())
+    scaled_df = pd.DataFrame(scaled_arr, columns=FEATURE_ORDER)
+    if "label" in df.columns:
+        scaled_df["label"] = df["label"].values
+    return scaled_df
+
+
+def get_gaussian_parameters() -> dict[str, Any] | None:
+    """Mengambil parameter distribusi Gaussian (theta_ & var_) dari model terlatih."""
+    bundle = load_naive_bayes_bundle()
+    if bundle is None:
+        return None
+    model, scaler, encoder = bundle
+    if not (hasattr(model, "theta_") and hasattr(model, "var_")):
+        return None
+    return {
+        "classes": list(encoder.classes_),
+        "features": FEATURE_ORDER,
+        "theta": model.theta_,
+        "var": model.var_,
+        "data_min": scaler.data_min_,
+        "data_max": scaler.data_max_,
+    }
 
 
 def load_evaluation_metrics() -> tuple[dict[str, Any] | None, bool]:

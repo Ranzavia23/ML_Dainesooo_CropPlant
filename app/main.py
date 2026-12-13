@@ -45,16 +45,14 @@ def _render_sidebar() -> str:
 
     with st.sidebar:
         st.markdown(
-            """
-            <div class="brand-box">
-                <div style="font-size: 1.8rem;">🌿</div>
-                <div>
-                    <p class="brand-title">PlantClassifier</p>
-                    <p class="brand-subtitle">Kelompok Dainesooo</p>
-                </div>
-            </div>
-            <div class="sidebar-section-label">Menu Utama</div>
-            """,
+            '<div class="brand-box">'
+            '<div style="font-size: 1.8rem;">🌿</div>'
+            '<div>'
+            '<p class="brand-title">PlantClassifier</p>'
+            '<p class="brand-subtitle">Kelompok Dainesooo</p>'
+            '</div>'
+            '</div>'
+            '<div class="sidebar-section-label">Menu Utama</div>',
             unsafe_allow_html=True,
         )
 
