@@ -3,6 +3,14 @@
 Tugas Besar Machine Learning — **Kelompok Dainesooo** (*by HabRaRif*).  
 Proyek ini merupakan aplikasi **Sistem Rekomendasi Tanaman** berbasis web (**PlantClassifier**) yang memprediksi jenis tanaman paling sesuai berdasarkan parameter unsur hara tanah dan kondisi iklim menggunakan algoritma **Gaussian Naïve Bayes** dengan antarmuka **Streamlit**.
 
+## Akses Aplikasi Web (Live Demo)
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dainesooo-cropplant.streamlit.app/)
+
+- **Tautan Aplikasi**: [https://dainesooo-cropplant.streamlit.app/](https://dainesooo-cropplant.streamlit.app/)
+
+> **Catatan:** Aplikasi di-hosting menggunakan **Streamlit Community Cloud**. Jika aplikasi sedang dalam mode tidur (*sleep*) karena tidak diakses beberapa waktu, cukup klik tombol **"Yes, get this app back up!"** dan tunggu beberapa saat hingga halaman termuat kembali.
+
 ---
 
 ## Anggota Kelompok
@@ -110,7 +118,7 @@ ML_Dainesooo_CropPlant/
 
 ## Cara Menjalankan Aplikasi
 
-Ikuti langkah-langkah berikut untuk menjalankan aplikasi secara lokal di komputer Anda:
+Anda dapat langsung mencoba aplikasi melalui web pada [https://dainesooo-cropplant.streamlit.app/](https://dainesooo-cropplant.streamlit.app/), atau mengikuti langkah-langkah berikut untuk menjalankannya secara lokal di komputer Anda:
 
 1. **Siapkan Python**  
    Pastikan Python (disarankan versi 3.10 atau lebih baru) dan `pip` sudah terpasang di sistem Anda.
