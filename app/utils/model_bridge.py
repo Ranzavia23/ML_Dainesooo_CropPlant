@@ -41,18 +41,43 @@ def artifacts_ready() -> bool:
     return model_file.exists() and scaler_file.exists() and encoder_file.exists()
 
 
+def _fit_fallback_bundle() -> tuple[Any, Any, Any] | None:
+    """Melatih ulang bundel (GaussianNB, MinMaxScaler, LabelEncoder) di memori jika unpickle gagal."""
+    if not DATASET_PATH.exists():
+        return None
+    from sklearn.model_selection import train_test_split
+    from sklearn.naive_bayes import GaussianNB
+    from sklearn.preprocessing import LabelEncoder, MinMaxScaler
+
+    df = pd.read_csv(DATASET_PATH)
+    X = df[FEATURE_ORDER].to_numpy()
+    encoder = LabelEncoder()
+    y = encoder.fit_transform(df["label"])
+
+    X_train, _, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    scaler = MinMaxScaler(feature_range=(0, 1))
+    X_train_scaled = scaler.fit_transform(X_train)
+
+    model = GaussianNB()
+    model.fit(X_train_scaled, y_train)
+    return model, scaler, encoder
+
+
 @st.cache_resource
 def load_naive_bayes_bundle() -> tuple[Any, Any, Any] | None:
     """Memuat (model, scaler, label_encoder) dari model/artifacts/ secara cached."""
     if not artifacts_ready():
         return None
-    with open(ARTIFACTS_DIR / NAIVE_BAYES_FILENAME, "rb") as f:
-        model = pickle.load(f)
-    with open(ARTIFACTS_DIR / SCALER_FILENAME, "rb") as f:
-        scaler = pickle.load(f)
-    with open(ARTIFACTS_DIR / ENCODER_FILENAME, "rb") as f:
-        encoder = pickle.load(f)
-    return model, scaler, encoder
+    try:
+        with open(ARTIFACTS_DIR / NAIVE_BAYES_FILENAME, "rb") as f:
+            model = pickle.load(f)
+        with open(ARTIFACTS_DIR / SCALER_FILENAME, "rb") as f:
+            scaler = pickle.load(f)
+        with open(ARTIFACTS_DIR / ENCODER_FILENAME, "rb") as f:
+            encoder = pickle.load(f)
+        return model, scaler, encoder
+    except Exception:
+        return _fit_fallback_bundle()
 
 
 def _preview_predict_from_dataset(features: dict[str, float]) -> tuple[str, float, list[tuple[str, float]]]:
